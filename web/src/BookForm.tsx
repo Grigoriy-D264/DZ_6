@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 
 interface BookFormProps {
   onAdd: (title: string) => Promise<void>;
@@ -6,6 +6,7 @@ interface BookFormProps {
 }
 
 export function BookForm({ onAdd, disabled }: BookFormProps) {
+  const titleInput = useRef<HTMLInputElement>(null);
   const [title, setTitle] = useState('');
   const [error, setError] = useState('');
   const [invalidTitle, setInvalidTitle] = useState(false);
@@ -19,6 +20,7 @@ export function BookForm({ onAdd, disabled }: BookFormProps) {
     if (!trimmedTitle) {
       setInvalidTitle(true);
       setError('Введите название книги.');
+      titleInput.current?.focus();
       return;
     }
 
@@ -40,6 +42,7 @@ export function BookForm({ onAdd, disabled }: BookFormProps) {
       <div className="input-row">
         <input
           id="book-title"
+          ref={titleInput}
           value={title}
           placeholder="Например, Марсианин"
           aria-invalid={invalidTitle}
